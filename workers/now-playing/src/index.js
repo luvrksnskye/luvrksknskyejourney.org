@@ -3,10 +3,12 @@ import { handleNowPlaying } from './routes/now-playing.js';
 import { handleClock } from './routes/clock.js';
 import { handleWall } from './routes/wall.js';
 import { handleVisits } from './routes/visits.js';
+import { handleMusicStats } from './routes/music-stats.js';
 
 const ROUTES = [
   { test: (path) => path === '/now-playing', methods: 'GET, HEAD, OPTIONS', handle: handleNowPlaying },
   { test: (path) => path === '/clock', methods: 'GET, HEAD, OPTIONS', handle: handleClock },
+  { test: (path) => path === '/music-stats', methods: 'GET, HEAD, OPTIONS', handle: handleMusicStats },
   { test: (path) => path === '/wall' || path.startsWith('/wall/'), methods: 'GET, POST, OPTIONS', handle: handleWall },
   { test: (path) => path === '/visits', methods: 'GET, HEAD, POST, OPTIONS', handle: handleVisits }
 ];

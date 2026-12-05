@@ -14,220 +14,338 @@
      thank you for being here.
      feel free to take code from my website if you need it.
 -->
-<html lang="">
-  <head>
-    <meta charset="utf-8">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skye Journey · Music</title>
+  <link rel="icon" type="image/x-icon" href="/assets/images/icons/buttons/favicon.png">
+
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/scale.css">
   <link rel="stylesheet" href="/assets/css/fonts.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skye Journey</title>
-    <link rel="icon" type="image/x-icon" href="/assets/images/icons/buttons/favicon.png">
-    <link rel="stylesheet" href="css/music-journey.css">
-    <link rel="stylesheet" href="/assets/css/nav-bar.css">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  
-<link rel="stylesheet" href="/assets/css/starfall.css">
-</head>
-  <img src="/assets/images/icons/special/music-icon.png" alt="Music Stats" class="music-stats-icon" id="music-stats-icon">
-    
-  <div class="stats-modal" id="stats-modal">
-      <div class="stats-content">
-          <div class="stats-header">
-              <h2 class="stats-title">Your Music Experience</h2>
-              <span class="stats-close" id="stats-close">&times;</span>
-          </div>
-          <div class="stats-body">
-              <div class="stats-message" id="stats-message">
-                  You have excellent taste in music! Here's a summary of your musical journey so far.
-              </div>
-              
-              <div class="stats-grid">
-                  <div class="stats-card">
-                      <p class="stats-number" id="liked-count">0</p>
-                      <p class="stats-label">Tracks Liked</p>
-                  </div>
-                  <div class="stats-card">
-                      <p class="stats-number" id="first-liked">—</p>
-                      <p class="stats-label">Days Since First Like</p>
-                  </div>
-              </div>
-              
-              <div class="liked-list">
-                  <h3 class="liked-list-title">Your Liked Music</h3>
-                  <div id="liked-items-container" class="liked-items-container">
-                  </div>
-              </div>
-          </div>
-          <div class="stats-footer">
-              Keep discovering amazing music!</span>
-          </div>
-      </div>
-  </div>
-   <div class="main-container">
-    <div class="header">
-      <img src="../assets/images/music-panel.png" alt="Music Title" class="title-img" id="title-image">
-    </div>
-    
-    <div class="panels-container">
-      <div class="panel">
-        <div class="panel-image">
-          <img src="/assets/images/banners/08.png" alt="Rock">
-        </div>
-        <div class="panel-name">Rock</div>
-      </div>
-      <div class="panel">
-        <div class="panel-image">
-          <img src="/assets/images/banners/06.png" alt="Pop">
-        </div>
-        <div class="panel-name">Pop</div>
-      </div>
-      <div class="panel">
-        <div class="panel-image">
-          <img src="/assets/images/banners/04.png" alt="Soundtracks">
-        </div>
-        <div class="panel-name">Soundtracks</div>
-      </div>
-      <div class="panel">
-        <div class="panel-image">
-          <img src="/assets/images/banners/03.png" alt="Classical">
-        </div>
-        <div class="panel-name">Classical</div>
-      </div>
-    </div>
-    
-    <div class="bottom-container">
-      <div class="favorites-panel">
-        <div class="favorites-title">favorite artists</div>
-        <div class="favorite-item">
-          <img src="../assets/images/grimes.jpeg" alt="Artist 1" class="favorite-item-img">
-          <div class="favorite-item-content">
-            <div class="favorite-item-name">Grimes</div>
-            <div class="favorite-item-desc">I discovered Grimes' music in mid-2020, after the release of Cyberpunk 2077 and her voice acting as Lizzy Wizzy. I was blown away by Delicate Weapon and 4AM. After that, I fell in love even more when I saw the Visions album. One of the best albums of the decade and quintessential example of the exciting flourishing of electronic and experimental pop music in the late 00s/early 10s! The first time I heard Genesis, I was blown away I hadn't heard anything quite like it. If you're here listening to my playlist, her songs are probably the first thing you hear lol</div>
-          </div>
-        </div>
-        <div class="favorite-item">
-          <img src="../assets/images/aurora-pfp.jpg" alt="Artist 2" class="favorite-item-img">
-          <div class="favorite-item-content">
-            <div class="favorite-item-name">Aurora</div>
-            <div class="favorite-item-desc">Aurora is one of my other favorite artists. I know there are only three artists on this list, but the truth is, if it were up to me, I'd write a whole bible about a bunch of artists I've been listening to for years. Her voice reminds me so much of another artist, you know? And her music is simply beautiful. She, along with fellow artist Sophie Woodhouse, are my favorites. I can't decide which album is my favorite, but if I could, I'd go with "All My Demons Greeting Me as a Friend." You should also check out her song "Running with the Wolves"! The release was first teased on April 17 on Facebook. On April 20, 2015, the song was officially released worldwide, and a different version was recorded in 2020 and featured in the animated film, Wolfwalkers.</div>
-          </div>
-        </div>
-        <div class="favorite-item">
-          <img src="../assets/images/lana.jpg" alt="Artist 3" class="favorite-item-img">
-          <div class="favorite-item-content">
-            <div class="favorite-item-name">Lana del Rey</div>
-            <div class="favorite-item-desc">I've been listening to Lana del Rey since high school. I don't have much to say, but I really love her music. Her voice relaxes me and gives me a friendly feeling. My favorite album by this artist is none other than 2012's Born to Die! Aside from the controversial topics, I really enjoy her music.</div>
-          </div>
-        </div>
-      </div>
-      <img src="../assets/images/music-skye.png" alt="skye Image" class="skye-image" id="skye-image">
-      <img src="../assets/images/skye.png" alt="Top Disc Image" class="disc-top-image" id="disc-top-image">
-      
-      
-      <div class="player-column">
-        <div class="player-panel">
-          <div class="turntable-container">
-            <div class="disc">
-              <img src="../assets/images/disco.png" alt="Vinyl Record">
-            </div>
-            <div class="arm"></div>
-          </div>
-          <div class="title-bar"></div>
-          <div class="controls">
-            <button class="control-btn" id="prev">
-              <i class="fas fa-backward"></i>
-            </button>
-            <button class="control-btn" id="play">
-              <i class="fas fa-play"></i>
-            </button>
-            <button class="control-btn" id="next">
-              <i class="fas fa-forward"></i>
-            </button>
-          </div>
-        </div>
-        
-        <div class="visualizer-panel">
-         <div class="visualizer-title">Welcome!!</div>
-        <img src="../assets/images/bars.svg" class="visualizer">
-        </div>
-      </div>
-    </div>
+  <link rel="stylesheet" href="/assets/css/nav-bar.css">
 
-    <div class="music-info-container">
-      <div class="music-info-panel">
-        <h2 class="music-info-title">Why I Love Music</h2>
-        <div class="music-info-content">
+  <link rel="stylesheet" href="/personal/about-me/css/about.css?v=22">
+  <link rel="stylesheet" href="/personal/about-me/css/hud.css?v=8">
+  <link rel="stylesheet" href="/personal/about-me/css/scroll.css?v=6">
+  <link rel="stylesheet" href="/personal/about-me/css/ui.css?v=4">
+  <link rel="stylesheet" href="/personal/about-me/css/fx.css?v=9">
+  <link rel="stylesheet" href="css/station.css?v=1">
+</head>
+<body class="ab-root mj-root" data-phase="flow" data-temp="cool">
+
+  <div class="ab-backdrop" aria-hidden="true">
+    <video class="mj-backdrop-video" autoplay muted loop playsinline preload="auto" poster="/assets/images/posters/intro-background.jpg">
+      <source src="/assets/video/intro-background.webm" type="video/webm">
+      <source src="/assets/video/intro-background.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="ab-scrim" aria-hidden="true"></div>
+  <div class="ab-grid" aria-hidden="true"></div>
+
+  <div class="ab-sigils" aria-hidden="true">
+    <video class="ab-sigil is-active" muted loop autoplay playsinline preload="none" src="/personal/about-me/assets/video/exp_symbol_focus.webm"></video>
+  </div>
+
+  <img class="ab-reticle" src="/personal/about-me/assets/images/watch.webp" alt="" aria-hidden="true">
+
+  <div class="ab-hud">
+    <span class="ab-bracket ab-bracket-tl" aria-hidden="true"></span>
+    <span class="ab-bracket ab-bracket-tr" aria-hidden="true"></span>
+    <span class="ab-bracket ab-bracket-bl" aria-hidden="true"></span>
+    <span class="ab-bracket ab-bracket-br" aria-hidden="true"></span>
+
+    <span class="ab-cross ab-cross-1" aria-hidden="true"></span>
+    <span class="ab-cross ab-cross-2" aria-hidden="true"></span>
+    <span class="ab-cross ab-cross-3" aria-hidden="true"></span>
+    <span class="ab-cross ab-cross-4" aria-hidden="true"></span>
+
+    <nav class="ab-rail" aria-label="Sections">
+      <span class="ab-rail-line" aria-hidden="true"></span>
+      <ul class="ab-rail-marks">
+        <li data-stage="arrival"><button type="button" aria-label="Go to arrival"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>00</b><span class="ab-glitch">ARRIVAL</span></button></li>
+        <li data-stage="on air"><button type="button" aria-label="Go to on air"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>01</b><span class="ab-glitch">ON AIR</span></button></li>
+        <li data-stage="signal"><button type="button" aria-label="Go to signal"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>02</b><span class="ab-glitch">SIGNAL</span></button></li>
+        <li data-stage="orbit"><button type="button" aria-label="Go to orbit"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>03</b><span class="ab-glitch">ORBIT</span></button></li>
+        <li data-stage="rotation"><button type="button" aria-label="Go to rotation"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>04</b><span class="ab-glitch">ROTATION</span></button></li>
+        <li data-stage="shelf"><button type="button" aria-label="Go to shelf"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>05</b><span class="ab-glitch">SHELF</span></button></li>
+        <li data-stage="archive"><button type="button" aria-label="Go to archive"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>06</b><span class="ab-glitch">ARCHIVE</span></button></li>
+        <li data-stage="return"><button type="button" aria-label="Go to return"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>07</b><span class="ab-glitch">RETURN</span></button></li>
+      </ul>
+    </nav>
+
+    <div class="ab-readout ab-cut" aria-hidden="true">
+      <span id="readoutStage">ARRIVAL</span>
+      <span class="ab-readout-sep"></span>
+      <span id="readoutClock">00:00:00</span>
+      <span class="ab-readout-sep"></span>
+      <span id="readoutSignal">SIGNAL ----</span>
+    </div>
+  </div>
+
+  <main class="ab-flow" id="flow">
+
+    <section class="ab-arrival ab-stage mj-arrival" data-stage="arrival">
+      <div class="mj-arrival-copy">
+        <p class="ab-eyebrow">OBSERVATION LOG · SOUND</p>
+        <h1 class="ab-name">Listen.</h1>
+        <div class="ab-lede">
           <p>Music has always been my escape from reality, allowing me to explore emotions and worlds beyond my everyday experience. It creates a soundtrack to my life, enhancing both joyful moments and providing comfort during difficult times.</p>
+        </div>
+        <a class="mj-beacon ab-cut" id="beacon" href="#onair">
+          <span class="mj-beacon-dot" aria-hidden="true"></span>
+          <span class="mj-beacon-state" id="beaconState">SYNCING</span>
+          <span class="mj-beacon-track" id="beaconTrack">tuning in</span>
+        </a>
+      </div>
+      <figure class="mj-arrival-figure" aria-hidden="true">
+        <span class="mj-ring"></span>
+        <span class="mj-ring is-outer"></span>
+        <img src="/personal/music/assets/images/music-skye.png" alt="">
+      </figure>
+      <div class="ab-scroll-hint">
+        <img src="/personal/about-me/assets/images/arrow-scroll.png" alt="">
+        <span>SCROLL</span>
+      </div>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="on air" id="onair">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>01</span></span>
+        <h2 class="ab-chapter-title">on air</h2>
+        <span class="ab-chapter-tag">SECTOR 01 · LIVE FEED</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <div class="mj-onair-grid">
+        <article class="ab-card ab-frame mj-card mj-live" id="live">
+          <header class="ab-card-head"><span id="liveLabel">LIVE FEED</span><em>STATS.FM</em></header>
+          <div class="mj-live-body">
+            <div class="mj-live-art">
+              <img class="mj-live-disc" src="/personal/music/assets/images/disco.png" alt="" aria-hidden="true">
+              <img class="mj-live-cover" id="liveCover" alt="" hidden>
+              <span class="mj-live-blank ab-hatch" id="liveBlank" aria-hidden="true"></span>
+            </div>
+            <div class="mj-live-meta">
+              <p class="mj-live-state" id="liveState">SYNCING</p>
+              <h3 class="mj-live-title" id="liveTitle">tuning in</h3>
+              <p class="mj-live-artist" id="liveArtist"></p>
+              <p class="mj-live-album" id="liveAlbum"></p>
+              <div class="mj-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mj-live-actions">
+                <button type="button" class="mj-btn ab-cut" id="liveDeck" hidden><span class="ab-glitch">LOAD TO DECK</span></button>
+                <a class="mj-btn ab-cut is-ghost" id="liveLink" target="_blank" rel="noopener noreferrer" hidden><span class="ab-glitch">OPEN</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card ab-frame mj-card mj-log">
+          <header class="ab-card-head"><span>TRANSMISSIONS</span><em id="logCount">RECENT</em></header>
+          <ol class="mj-log-list" id="logList"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="signal" id="signal">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>02</span></span>
+        <h2 class="ab-chapter-title">signal strength</h2>
+        <span class="ab-chapter-tag">SECTOR 02 · TELEMETRY</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <div class="mj-range" role="radiogroup" aria-label="Time range" id="range">
+        <button type="button" class="ab-cut" role="radio" aria-checked="true" data-range="weeks"><span class="ab-glitch">4 WEEKS</span></button>
+        <button type="button" class="ab-cut" role="radio" aria-checked="false" data-range="months"><span class="ab-glitch">6 MONTHS</span></button>
+        <button type="button" class="ab-cut" role="radio" aria-checked="false" data-range="lifetime"><span class="ab-glitch">ALL TIME</span></button>
+        <span class="mj-range-note" id="rangeNote"></span>
+      </div>
+      <div class="mj-signal-grid">
+        <article class="ab-card ab-frame mj-card mj-telemetry">
+          <header class="ab-card-head"><span>READINGS</span><em>STATS.FM</em></header>
+          <dl class="mj-tiles" id="tiles">
+            <div class="mj-tile"><dt>STREAMS</dt><dd data-key="streams">--</dd></div>
+            <div class="mj-tile"><dt>MINUTES</dt><dd data-key="minutes">--</dd></div>
+            <div class="mj-tile"><dt>TRACKS</dt><dd data-key="tracks">--</dd></div>
+            <div class="mj-tile"><dt>ARTISTS</dt><dd data-key="artists">--</dd></div>
+            <div class="mj-tile"><dt>ALBUMS</dt><dd data-key="albums">--</dd></div>
+            <div class="mj-tile"><dt>AVG TRACK</dt><dd data-key="average">--</dd></div>
+          </dl>
+          <p class="mj-archive-count"><span>LISTENS LOGGED SINCE DAY ONE</span><b id="listens">--</b><em>LISTENBRAINZ</em></p>
+        </article>
+        <article class="ab-card ab-frame mj-card mj-clock-card">
+          <header class="ab-card-head"><span>CYCLE</span><em>24H</em></header>
+          <div id="clock"></div>
+        </article>
+        <article class="ab-card ab-frame mj-card mj-genres">
+          <header class="ab-card-head"><span>SPECTRUM</span><em>GENRES</em></header>
+          <ol class="mj-genre-list" id="genres"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="orbit" id="orbit">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>03</span></span>
+        <h2 class="ab-chapter-title">in orbit</h2>
+        <span class="ab-chapter-tag">SECTOR 03 · TOP ARTISTS</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <div class="mj-orbit" id="artists"></div>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="rotation" id="rotation">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>04</span></span>
+        <h2 class="ab-chapter-title">heavy rotation</h2>
+        <span class="ab-chapter-tag">SECTOR 04 · TOP TRACKS</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <article class="ab-card ab-frame mj-card">
+        <header class="ab-card-head"><span>CHART</span><em id="chartRange">4 WEEKS</em></header>
+        <ol class="mj-chart" id="tracks"></ol>
+      </article>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="shelf" id="shelf">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>05</span></span>
+        <h2 class="ab-chapter-title">the shelf</h2>
+        <span class="ab-chapter-tag">SECTOR 05 · TOP ALBUMS</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <div class="mj-shelf" id="albums"></div>
+    </section>
+
+    <section class="ab-chapter ab-stage mj-sector" data-stage="archive" id="archive">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>06</span></span>
+        <h2 class="ab-chapter-title">the archive</h2>
+        <span class="ab-chapter-tag">SECTOR 06 · KEPT CLOSE</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+
+      <h3 class="mj-sub"><span>A</span>DOSSIERS · FAVORITE ARTISTS</h3>
+      <div class="mj-dossiers">
+        <article class="ab-card ab-frame mj-card mj-dossier">
+          <img src="/personal/music/assets/images/grimes.jpeg" alt="Grimes" loading="lazy">
+          <div>
+            <header class="ab-card-head"><span>GRIMES</span><em>FILE 01</em></header>
+            <p>I discovered Grimes' music in mid-2020, after the release of Cyberpunk 2077 and her voice acting as Lizzy Wizzy. I was blown away by Delicate Weapon and 4AM. After that, I fell in love even more when I saw the Visions album. One of the best albums of the decade and quintessential example of the exciting flourishing of electronic and experimental pop music in the late 00s/early 10s! The first time I heard Genesis, I was blown away I hadn't heard anything quite like it. If you're here listening to my playlist, her songs are probably the first thing you hear lol</p>
+          </div>
+        </article>
+        <article class="ab-card ab-frame mj-card mj-dossier">
+          <img src="/personal/music/assets/images/aurora-pfp.jpg" alt="Aurora" loading="lazy">
+          <div>
+            <header class="ab-card-head"><span>AURORA</span><em>FILE 02</em></header>
+            <p>Aurora is one of my other favorite artists. I know there are only three artists on this list, but the truth is, if it were up to me, I'd write a whole bible about a bunch of artists I've been listening to for years. Her voice reminds me so much of another artist, you know? And her music is simply beautiful. She, along with fellow artist Sophie Woodhouse, are my favorites. I can't decide which album is my favorite, but if I could, I'd go with "All My Demons Greeting Me as a Friend." You should also check out her song "Running with the Wolves"! The release was first teased on April 17 on Facebook. On April 20, 2015, the song was officially released worldwide, and a different version was recorded in 2020 and featured in the animated film, Wolfwalkers.</p>
+          </div>
+        </article>
+        <article class="ab-card ab-frame mj-card mj-dossier">
+          <img src="/personal/music/assets/images/lana.jpg" alt="Lana del Rey" loading="lazy">
+          <div>
+            <header class="ab-card-head"><span>LANA DEL REY</span><em>FILE 03</em></header>
+            <p>I've been listening to Lana del Rey since high school. I don't have much to say, but I really love her music. Her voice relaxes me and gives me a friendly feeling. My favorite album by this artist is none other than 2012's Born to Die! Aside from the controversial topics, I really enjoy her music.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="mj-sub"><span>B</span>CHANNELS · GENRE PLAYLISTS</h3>
+      <div class="mj-channels" id="channels"></div>
+
+      <h3 class="mj-sub"><span>C</span>RECORDS · ALBUMS</h3>
+      <div class="mj-records" id="records"></div>
+
+      <h3 class="mj-sub"><span>D</span>SIGNALS · SONGS</h3>
+      <div class="mj-records is-songs" id="songs"></div>
+    </section>
+
+    <section class="ab-return ab-stage mj-return" data-stage="return">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>07</span></span>
+        <h2 class="ab-chapter-title">why i love music</h2>
+        <span class="ab-chapter-tag">SECTOR 07 · RETURN</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <div class="mj-return-grid">
+        <div class="ab-prose">
           <p>I love how music can transport me to different places and times, evoking memories with just a few notes. The way a melody can perfectly capture feelings I couldn't express with words is pure magic.</p>
           <p>There's something about music that brings me happiness, you know? I'm a pretty passionate and hyperactive person, and music plays an important role in my life. It moves me, fills me with energy, and makes a feeling of energizing happiness run through my body! I love, love, love music with all my being. I feel it's something special about human beings and can't be replaced by anything. We humans create wonderful things, and I feel lucky to be able to live to witness all of that.</p>
-
           <p>In case you didn't know, I love music and sounds so much that my main character, my blue dragon you see on screen, is actually a whale dragon! They're inspired by a humpback whale in their design and lore. Humpback whale songs are long, complex, and structured, with repeating patterns of low-frequency sounds that vary in amplitude and frequency! These songs consist of units, the shortest audible sound, a series of units making up a phrase, a series of phrases making up a theme, and a series of themes making up a song. An individual song can last up to 30 minutes and be repeated up to 24 hours. Isn't that beautiful?</p>
-        </div>
-      </div>
-      <div class="music-info-panel">
-        <h2 class="music-info-title">My Musical Journey</h2>
-        <div class="music-info-content">
           <p>My love for music began during childhood when I would listen to my parents' favorite songs. As I grew older, I started exploring different genres, from classical pieces that told stories without words to modern pop that defined my generation.</p>
           <p>Over the years, my taste has evolved and expanded, but the feeling of discovering a new favorite song or artist remains just as thrilling as ever. Music continues to be the constant companion through all of life's adventures.</p>
-          <h2 class="music-info-title">Share Your Music</h2>
-    <div class="music-info-content recommendation-content">
-      <img src="/assets/images/skye/skye-cafe.png" alt="Skye at Cafe" class="recommendation-image">
-      <a href="https://forms.gle/kkJPqDfH9AZW8EHF9" target="_blank" rel="noopener noreferrer" class="recommendation-button">
-        Recommend Me Music!
-      </a>
-    </div>
+        </div>
+        <figure class="mj-whale" aria-hidden="true">
+          <img src="/personal/music/assets/images/skye.png" alt="" loading="lazy">
+        </figure>
+      </div>
+      <aside class="ab-card ab-frame mj-card mj-recommend">
+        <img src="/assets/images/skye/skye-cafe.png" alt="Skye at a cafe" loading="lazy">
+        <div>
+          <header class="ab-card-head"><span>OPEN CHANNEL</span><em>INBOUND</em></header>
+          <p>Got a song I should hear? Send it my way.</p>
+          <a class="mj-btn ab-cut" href="https://forms.gle/kkJPqDfH9AZW8EHF9" target="_blank" rel="noopener noreferrer"><span class="ab-glitch">RECOMMEND ME MUSIC</span></a>
+        </div>
+      </aside>
+      <nav class="ab-exits">
+        <a href="/home/index.html"><span class="ab-glitch">HOME</span></a>
+        <a href="/personal/about-me/index.html"><span class="ab-glitch">ABOUT</span></a>
+        <a href="/personal/journal/index.html"><span class="ab-glitch">JOURNAL</span></a>
+      </nav>
+    </section>
+
+  </main>
+
+  <aside class="mj-deck ab-cut" id="deck" hidden aria-label="Deck">
+    <header class="mj-deck-head">
+      <span class="mj-deck-dot" aria-hidden="true"></span>
+      <span class="mj-deck-label">DECK</span>
+      <span class="mj-deck-title" id="deckTitle"></span>
+      <button type="button" class="mj-deck-close" id="deckClose" aria-label="Close deck">EJECT</button>
+    </header>
+    <div class="mj-deck-screen" id="deckScreen"></div>
+  </aside>
+
+  <dialog class="mj-file ab-frame" id="file" aria-labelledby="fileTitle">
+    <div class="mj-file-body">
+      <img class="mj-file-cover" id="fileCover" alt="">
+      <div class="mj-file-text">
+        <header class="ab-card-head"><span id="fileKind">RECORD</span><em id="fileCode"></em></header>
+        <h3 class="mj-file-title" id="fileTitle"></h3>
+        <p class="mj-file-artist" id="fileArtist"></p>
+        <p class="mj-file-note" id="fileNote"></p>
+        <div class="mj-live-actions">
+          <button type="button" class="mj-btn ab-cut" id="filePlay"><span class="ab-glitch">LOAD TO DECK</span></button>
+          <button type="button" class="mj-btn ab-cut is-ghost" id="fileClose"><span class="ab-glitch">CLOSE</span></button>
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-
-
-    <div class="video-background" id="mainBackground">
-      <video id="mainVideo" autoplay muted loop playsinline poster="/assets/images/posters/intro-background.jpg" preload="auto">
-          <source src="/assets/video/intro-background.mp4" type="video/mp4">
-          <source src="/assets/video/intro-background.webm" type="video/webm">
-      </video>
-  </div>
-    
-<body>
-<div class="starfall-container">
-<div class="starfield" id="starfield"></div>
-</div>
-<div id="nav2-wrapper">
+  <div id="nav2-wrapper">
     <div id="nav2-custom-sidebar" class="hidden">
       <h2>Personal</h2>
-      <ul>
-      <li><a href="../../../home/index.html"><img src="/assets/images/nav-bar/home.png" alt="Home Icon">Home</a></li>
-      <li><a href="../../about-me/index.html"><img src="/assets/images/nav-bar/about.png" alt="about Icon">About me</a></li>
-      <li><a href="../../../personal/journal/index.html"><img src="/assets/images/nav-bar/my-journey.png" alt="diary Icon">Journal</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/music.png" alt="music Icon">Music <img src="/assets/images/icons/buttons/phone-app-navigation.png" alt="new symbol"></a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/games.png" alt="games Icon">Video games</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/friends.png" alt="friends Icon">Friends</a></li>
-      <li><a href="../../../personal/guestbook/index.html"><img src="/assets/images/nav-bar/guestbook.png" alt="guestbook Icon">Guestbook</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/faq.png" alt="faq Icon">FAQ</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/hobby.png" alt="Chat Icon">Hobbies</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/archives.png" alt="archives Icon">Gallery</a></li>
-      <li><a href="#"><img src="/assets/images/nav-bar/cat.png" alt="kitty Icon">Kitty</a></li>
-      <li><a href="../../../personal/boyfriend/index.html"><img src="/assets/images/nav-bar/about.png">Boyfriend diary</a></li>
-      <li><a href="../../special-events/index.html"><img src="/assets/images/nav-bar/boyfriend.png">Special events</a></li>
-    </ul>
-      </div>
-      <div class="nav2-blur-overlay"></div>
-      <button id="nav2-sidebar-toggle"></button>
+      <nav>
+        <ul>
+          <li><a href="/home/index.html"><img src="/assets/images/nav-bar/home.png" alt="Home Icon">Home</a></li>
+          <li><a href="/personal/about-me/index.html"><img src="/assets/images/nav-bar/about.png" alt="About Icon">About me</a></li>
+          <li><a href="/personal/journal/index.html"><img src="/assets/images/nav-bar/my-journey.png" alt="Diary Icon">Journal</a></li>
+          <li><a href="/personal/music/index.html"><img src="/assets/images/nav-bar/music.png" alt="Music Icon">Music<img src="/assets/images/icons/buttons/phone-app-navigation.png" alt="new symbol"></a></li>
+          <li><a href="/personal/friends/index.html"><img src="/assets/images/nav-bar/friends.png" alt="Friends Icon">Friends</a></li>
+          <li><a href="/personal/guestbook/index.html"><img src="/assets/images/nav-bar/guestbook.png" alt="Guestbook Icon">Guestbook</a></li>
+          <li><a href="/personal/faq/index.html"><img src="/assets/images/nav-bar/faq.png" alt="FAQ Icon">FAQ</a></li>
+          <li><a href="/personal/gallery/index.html"><img src="/assets/images/nav-bar/archives.png" alt="Gallery Icon">Gallery</a></li>
+          <li><a href="/personal/safe-space/index.html"><img src="/assets/images/nav-bar/cat.png" alt="Safe Space Icon">Safe space</a></li>
+          <li><a href="/personal/boyfriend/index.html"><img src="/assets/images/nav-bar/about.png" alt="Boyfriend Icon">Boyfriend diary</a></li>
+          <li><a href="/personal/special-events/index.html"><img src="/assets/images/nav-bar/boyfriend.png" alt="Events Icon">Special events</a></li>
+        </ul>
+      </nav>
     </div>
+    <div class="nav2-blur-overlay"></div>
+    <button id="nav2-sidebar-toggle" aria-label="Open navigation"></button>
+  </div>
 
-<!-- js :3 -->
-<script src="js/music-player.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js" integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" crossorigin="anonymous"></script>
-<script type="text/javascript" src="/assets/js/nav-bar.js"></script>
-
-<script src="js/index.js"></script>
-
-<script type="module" src="/assets/js/starfall.js"></script>
-<script src="/assets/js/background-video.js" defer></script>
+  <script src="/assets/js/nav-bar.js" defer></script>
+  <script type="module" src="js/station.js?v=1"></script>
 </body>
-
 </html>
-

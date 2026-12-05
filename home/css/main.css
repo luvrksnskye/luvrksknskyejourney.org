@@ -110,6 +110,39 @@ div b {
     text-align: center;
 }
 
+.webring-main {
+    display: flex;
+    justify-content: center;
+    margin: 6px 0 14px;
+}
+
+.webring-main #transring {
+    width: 100%;
+    max-width: 366px !important;
+}
+
+.webring-main #transring img {
+    display: block;
+}
+
+.webring-others {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.webring-others journal-ring {
+    flex: 0 0 auto;
+}
+
+.webring-others #code-collective {
+    flex: 1 1 180px;
+}
+
 .intro{
     max-height: 220px;
     overflow-y: auto;
@@ -184,11 +217,6 @@ div b {
     vertical-align: left; 
     margin-right: 5px; 
 }
-.widget-container {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    }
     .music-player {
         height: 118px;
         width: 350px;
@@ -398,7 +426,7 @@ a:hover {
 #code-collective {
   font-size: 0.8em;
   color: white;
-  margin-top: 10px;
+  margin-top: 0;
   font-family: 'departure-mono', monospace;
 }
 #code-collective a {
