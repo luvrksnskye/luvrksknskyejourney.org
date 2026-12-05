@@ -4,7 +4,7 @@ import { charts, RANGES } from '../services/statsfm.js';
 import { listenbrainz } from '../services/listenbrainz.js';
 
 const FRESH_MS = 60 * 60_000;
-const FALLBACK_MS = 24 * 3_600_000;
+const FALLBACK_MS = 7 * 86_400_000;
 const CACHE_KEY = 'https://now-playing.cache/music-stats/';
 
 const memo = new Map();

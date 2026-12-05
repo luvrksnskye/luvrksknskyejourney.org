@@ -117,6 +117,6 @@ export class OnAir {
     });
     if (!items.length) items.push(el('li', 'mj-empty', 'NO TRANSMISSIONS YET'));
     this.ui.log.replaceChildren(...items);
-    this.ui.count.textContent = Number.isFinite(total) ? `${total.toLocaleString('en-US')} LOGGED` : 'RECENT';
+    this.ui.count.textContent = total > 0 ? `${total.toLocaleString('en-US')} LOGGED` : 'RECENT';
   }
 }

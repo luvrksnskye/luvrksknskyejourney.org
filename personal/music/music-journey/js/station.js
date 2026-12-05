@@ -3,7 +3,7 @@ import { motion, spotlight, frame, still } from '/personal/about-me/js/fx.js?v=8
 import { ListeningClock } from '/personal/about-me/js/clock.js?v=4';
 import { pageScale } from '/assets/js/page-scale.js';
 import { Deck } from './deck.js?v=1';
-import { OnAir } from './onair.js?v=1';
+import { OnAir } from './onair.js?v=2';
 import { Charts } from './charts.js?v=1';
 import { Records } from './records.js?v=2';
 

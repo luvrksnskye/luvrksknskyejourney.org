@@ -78,6 +78,20 @@ export async function currentTrack(env) {
   return track.name && track.artist ? track : null;
 }
 
+export async function recentTracks(env, limit) {
+  if (!env.STATSFM_USER) return [];
+  const data = await statsfm(env, 'streams/recent');
+  const items = Array.isArray(data?.items) ? data.items : [];
+  return items.slice(0, limit).map((item) => {
+    const ended = Date.parse(item?.endTime);
+    return {
+      ...normalize(item),
+      playedAt: Number.isFinite(ended) ? Math.floor(ended / 1000) : null,
+      live: false
+    };
+  }).filter((track) => track.name && track.artist);
+}
+
 function itemsOf(result) {
   return result.status === 'fulfilled' && Array.isArray(result.value?.items) ? result.value.items : [];
 }

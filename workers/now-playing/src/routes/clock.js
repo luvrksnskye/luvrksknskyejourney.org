@@ -7,7 +7,7 @@ const PAGE_SIZE = 200;
 const MAX_PAGES = 6;
 const TIMEOUT_MS = 10_000;
 const FRESH_MS = 30 * 60_000;
-const FALLBACK_MS = 12 * 3_600_000;
+const FALLBACK_MS = 7 * 86_400_000;
 const CACHE_KEY = 'https://now-playing.cache/clock';
 
 let memo = null;

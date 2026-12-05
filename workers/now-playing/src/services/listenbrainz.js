@@ -1,6 +1,6 @@
 import { readCache, writeCache, remember } from '../lib/http.js';
 import { fingerprint } from '../lib/crypto.js';
-import { currentTrack } from './statsfm.js';
+import { currentTrack, recentTracks } from './statsfm.js';
 
 const API = 'https://api.listenbrainz.org/1/user/';
 const COVERS = 'https://coverartarchive.org/release/';
@@ -27,7 +27,7 @@ const TRACK_HOSTS = new Set([
 ]);
 
 const TIMING = Object.freeze({
-  head: { fresh: 12_000, revalidate: 60_000, fallback: 3_600_000, browser: 10 },
+  head: { fresh: 12_000, revalidate: 60_000, fallback: 7 * 86_400_000, browser: 10 },
   tail: { fresh: 1_800_000, revalidate: 21_600_000, fallback: 86_400_000, browser: 600 }
 });
 
@@ -278,6 +278,14 @@ function tracksOf(entry) {
   }
 }
 
+function totalOf(entry) {
+  try {
+    return Number(JSON.parse(entry.body)?.total);
+  } catch {
+    return NaN;
+  }
+}
+
 async function nowPlaying(env) {
   try {
     const track = await currentTrack(env);
@@ -296,24 +304,35 @@ async function pullHead(env, previous) {
     listenbrainz(env, 'listens', { count: String(PER_PAGE) }),
     listenbrainz(env, 'listen-count')
   ]);
-  if (history.status !== 'fulfilled') throw history.reason;
-
   const playing = current.status === 'fulfilled' ? current.value : null;
-  const listens = listensOf(history.value);
-  const tracks = listens.map((item) => normalize(item, false)).filter((track) => track.name);
+  let tracks;
+  let next = null;
+
+  if (history.status === 'fulfilled') {
+    const listens = listensOf(history.value);
+    tracks = listens.map((item) => normalize(item, false)).filter((track) => track.name);
+    next = listens.length >= PER_PAGE ? cursorOf(listens) : null;
+  } else {
+    tracks = await recentTracks(env, PER_PAGE).catch(() => []);
+    const oldest = tracks.at(-1)?.playedAt;
+    next = tracks.length >= PER_PAGE && oldest ? oldest : null;
+  }
+
+  if (!tracks.length && !playing) throw new Error('no upstream');
   if (playing) tracks.unshift(playing);
 
   await resolveArt(tracks, tracksOf(previous));
 
   const total = count.status === 'fulfilled' ? Number(count.value?.count) : NaN;
+  const known = totalOf(previous);
   return {
     tracks,
     data: {
       live: Boolean(playing),
       track: tracks[0] ?? null,
       tracks,
-      next: listens.length >= PER_PAGE ? cursorOf(listens) : null,
-      total: Number.isFinite(total) ? total : 0
+      next,
+      total: Number.isFinite(total) ? total : Number.isFinite(known) ? known : 0
     }
   };
 }
