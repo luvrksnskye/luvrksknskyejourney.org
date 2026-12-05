@@ -1,5 +1,6 @@
 import { readCache, writeCache, remember } from '../lib/http.js';
 import { fingerprint } from '../lib/crypto.js';
+import { currentTrack } from './statsfm.js';
 
 const API = 'https://api.listenbrainz.org/1/user/';
 const COVERS = 'https://coverartarchive.org/release/';
@@ -44,7 +45,7 @@ function safeUrl(value, allow) {
 }
 
 const trackUrl = (value) => safeUrl(value, (host) => TRACK_HOSTS.has(host));
-const imageUrl = (value) => safeUrl(value, (host) => host === 'coverartarchive.org' || host.endsWith('.mzstatic.com') || host.endsWith('.dzcdn.net'));
+const imageUrl = (value) => safeUrl(value, (host) => host === 'coverartarchive.org' || host === 'i.scdn.co' || host.endsWith('.mzstatic.com') || host.endsWith('.dzcdn.net'));
 
 function clean(value, max = 256) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -277,15 +278,27 @@ function tracksOf(entry) {
   }
 }
 
+async function nowPlaying(env) {
+  try {
+    const track = await currentTrack(env);
+    if (track || env.STATSFM_USER) return track;
+  } catch {}
+  try {
+    return listensOf(await listenbrainz(env, 'playing-now')).map((item) => normalize(item, true)).find((track) => track.name) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function pullHead(env, previous) {
   const [current, history, count] = await Promise.allSettled([
-    listenbrainz(env, 'playing-now'),
+    nowPlaying(env),
     listenbrainz(env, 'listens', { count: String(PER_PAGE) }),
     listenbrainz(env, 'listen-count')
   ]);
   if (history.status !== 'fulfilled') throw history.reason;
 
-  const playing = current.status === 'fulfilled' ? listensOf(current.value).map((item) => normalize(item, true)).find((track) => track.name) : null;
+  const playing = current.status === 'fulfilled' ? current.value : null;
   const listens = listensOf(history.value);
   const tracks = listens.map((item) => normalize(item, false)).filter((track) => track.name);
   if (playing) tracks.unshift(playing);
