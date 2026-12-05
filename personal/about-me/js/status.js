@@ -1,5 +1,5 @@
 import { motion, still } from './fx.js?v=8';
-import { lastfm, discs, statusCafe, loves } from './profile.js?v=11';
+import { listening, discs, statusCafe, loves } from './profile.js?v=12';
 import { findCover, manualCover } from './cover.js?v=4';
 import { ListeningClock } from './clock.js?v=4';
 
@@ -176,8 +176,8 @@ class NowPlaying {
     this.heroKey = '';
     this.timer = 0;
     this.fails = 0;
-    this.page = 1;
-    this.pages = 1;
+    this.next = null;
+    this.ended = false;
     this.total = 0;
     this.primed = false;
     this.loading = false;
@@ -282,7 +282,7 @@ class NowPlaying {
   }
 
   get enabled() {
-    return Boolean(lastfm.endpoint);
+    return Boolean(listening.endpoint);
   }
 
   start() {
@@ -298,9 +298,9 @@ class NowPlaying {
     this.timer = setTimeout(() => this.poll(), Math.min(MAX_POLL, POLL * 2 ** this.fails));
   }
 
-  async request(page) {
-    const url = new URL(lastfm.endpoint);
-    if (page > 1) url.searchParams.set('page', String(page));
+  async request(before) {
+    const url = new URL(listening.endpoint);
+    if (before) url.searchParams.set('before', String(before));
     const res = await fetch(url, {
       headers: { accept: 'application/json' },
       cache: 'no-cache',
@@ -315,10 +315,10 @@ class NowPlaying {
     clearTimeout(this.timer);
     if (document.hidden) return;
     try {
-      const data = await this.request(1);
+      const data = await this.request(null);
       this.fails = 0;
       const tracks = Array.isArray(data?.tracks) ? data.tracks : data?.track ? [data.track] : [];
-      if (data?.pages) this.pages = Math.max(this.page, data.pages);
+      if (!this.next && !this.ended) this.next = data?.next ?? null;
       this.total = data?.total || this.total;
       if (tracks[0]?.name) {
         await this.show(tracks[0], Boolean(data.live));
@@ -336,14 +336,14 @@ class NowPlaying {
   }
 
   async loadMore() {
-    if (!this.primed || this.loading || this.page >= this.pages || this.rows.size >= HISTORY_CAP) return;
+    if (!this.primed || this.loading || !this.next || this.rows.size >= HISTORY_CAP) return;
     this.loading = true;
     this.more.disabled = true;
     this.more.textContent = 'LOADING';
     try {
-      const data = await this.request(this.page + 1);
-      this.page += 1;
-      if (data?.pages) this.pages = Math.max(this.page, data.pages);
+      const data = await this.request(this.next);
+      this.next = data?.next ?? null;
+      this.ended = !this.next;
       this.merge(Array.isArray(data?.tracks) ? data.tracks : [], 'bottom');
     } catch (_) {}
     this.loading = false;
@@ -353,8 +353,8 @@ class NowPlaying {
   }
 
   sync() {
-    this.more.hidden = this.page >= this.pages || this.rows.size >= HISTORY_CAP;
-    this.totalText.textContent = this.total ? `${this.total.toLocaleString('en-US')} SCROBBLES` : '';
+    this.more.hidden = !this.next || this.rows.size >= HISTORY_CAP;
+    this.totalText.textContent = this.total ? `${this.total.toLocaleString('en-US')} LISTENS` : '';
   }
 
   row(track) {
@@ -453,7 +453,7 @@ class NowPlaying {
     const sameSong = this.heroKey.split('|').slice(1, 3).join('|') === `${name}|${artist}`;
     this.heroKey = key;
 
-    this.title.href = track.url || `https://www.last.fm/user/${encodeURIComponent(lastfm.user)}`;
+    this.title.href = track.url || `https://listenbrainz.org/user/${encodeURIComponent(listening.user)}/`;
     this.title.title = name;
     this.artist.textContent = artist;
     this.album.textContent = track.album || '';

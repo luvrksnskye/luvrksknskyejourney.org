@@ -1,4 +1,4 @@
-export const lastfm = {
+export const listening = {
   user: 'luvrksnskyedev',
   endpoint: 'https://now-playing.luvrksnskye.workers.dev/now-playing'
 };

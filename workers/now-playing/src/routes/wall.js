@@ -12,7 +12,7 @@ import {
 } from '../lib/http.js';
 import { fingerprint, keyedHash, bearerMatches } from '../lib/crypto.js';
 import { sanitize, length, moderate } from '../lib/moderation.js';
-import { latestTrack } from '../services/lastfm.js';
+import { latestTrack } from '../services/listenbrainz.js';
 import { WALL_TOPIC, parseTopic, topicExists } from '../services/topics.js';
 
 const STICKERS = new Set(Array.from({ length: 15 }, (_, i) => `pom-${String(i + 2).padStart(2, '0')}`));

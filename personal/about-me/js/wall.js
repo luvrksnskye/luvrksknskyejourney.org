@@ -1,5 +1,5 @@
 import { motion, still } from './fx.js?v=8';
-import { wall, stickers, discs } from './profile.js?v=10';
+import { wall, stickers, discs } from './profile.js?v=12';
 import { findCover, manualCover } from './cover.js?v=4';
 
 const STICKER_DIR = 'assets/images/stickers/pom/';

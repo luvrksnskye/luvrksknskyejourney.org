@@ -1,4 +1,4 @@
-import { covers, coverSearch } from './profile.js?v=10';
+import { covers, coverSearch } from './profile.js?v=12';
 
 const ITUNES = 'https://itunes.apple.com/search';
 const STORE = 'skye-cover-cache-v2';

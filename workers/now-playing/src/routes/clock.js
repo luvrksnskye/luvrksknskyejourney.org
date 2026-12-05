@@ -1,10 +1,11 @@
 import { fail, clientIp, throttled, readCache, writeCache, sendSnapshot } from '../lib/http.js';
 import { fingerprint } from '../lib/crypto.js';
-import { lastfm } from '../services/lastfm.js';
+import { listenbrainz, listensOf } from '../services/listenbrainz.js';
 
 const WINDOW_DAYS = 14;
 const PAGE_SIZE = 200;
-const MAX_PAGES = 10;
+const MAX_PAGES = 6;
+const TIMEOUT_MS = 10_000;
 const FRESH_MS = 30 * 60_000;
 const FALLBACK_MS = 12 * 3_600_000;
 const CACHE_KEY = 'https://now-playing.cache/clock';
@@ -21,33 +22,32 @@ function zoneOf(value) {
 }
 
 async function build(env) {
-  if (!env.LASTFM_API_KEY || !env.LASTFM_USER) throw new Error('config');
   const timeZone = zoneOf(env.TIMEZONE || 'UTC');
   const format = new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone });
-  const from = Math.floor(Date.now() / 1000) - WINDOW_DAYS * 86_400;
+  const now = Math.floor(Date.now() / 1000);
+  const from = now - WINDOW_DAYS * 86_400;
   const hours = new Array(24).fill(0);
   let total = 0;
+  let after = from;
 
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const data = await lastfm(env, {
-      method: 'user.getrecenttracks',
-      user: env.LASTFM_USER,
-      limit: String(PAGE_SIZE),
-      page: String(page),
-      from: String(from)
-    });
-    const feed = data?.recenttracks ?? {};
-    for (const item of [feed.track].flat()) {
-      const uts = Number.parseInt(item?.date?.uts, 10);
-      if (!Number.isFinite(uts)) continue;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const listens = listensOf(await listenbrainz(env, 'listens', {
+      count: String(PAGE_SIZE),
+      min_ts: String(after)
+    }, TIMEOUT_MS));
+    let newest = after;
+    for (const item of listens) {
+      const uts = Number.parseInt(item?.listened_at, 10);
+      if (!Number.isFinite(uts) || uts <= after || uts > now) continue;
+      newest = Math.max(newest, uts);
       const part = format.formatToParts(new Date(uts * 1000)).find((entry) => entry.type === 'hour');
       const hour = Number(part?.value) % 24;
       if (!Number.isInteger(hour)) continue;
       hours[hour] += 1;
       total += 1;
     }
-    const pages = Number.parseInt(feed['@attr']?.totalPages, 10);
-    if (!Number.isFinite(pages) || page >= pages) break;
+    if (listens.length < PAGE_SIZE || newest <= after) break;
+    after = newest;
   }
 
   const body = JSON.stringify({ timeZone, days: WINDOW_DAYS, total, hours, updatedAt: Math.floor(Date.now() / 1000) });

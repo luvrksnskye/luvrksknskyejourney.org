@@ -6,7 +6,7 @@ import { ScrollDriver } from './scroll.js?v=7';
 import { motion, sparkle, wipe, spotlight, frame, still } from './fx.js?v=8';
 import { boot } from './boot.js?v=8';
 import { OrbitMap } from './orbit.js?v=15';
-import { StatusBoard } from './status.js?v=21';
+import { StatusBoard } from './status.js?v=22';
 import { EchoWall } from './wall.js?v=6';
 import { pageScale } from '/assets/js/page-scale.js';
 

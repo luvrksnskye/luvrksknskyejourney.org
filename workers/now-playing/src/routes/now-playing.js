@@ -1,12 +1,14 @@
 import { fail, clientIp, throttled, sendSnapshot } from '../lib/http.js';
-import { snapshot, MAX_PAGE } from '../services/lastfm.js';
+import { snapshot } from '../services/listenbrainz.js';
 
-function parsePage(url) {
-  const raw = url.searchParams.get('page');
-  if (raw === null) return 1;
-  if (!/^\d{1,3}$/.test(raw)) return null;
-  const page = Number(raw);
-  return page >= 1 && page <= MAX_PAGE ? page : null;
+const EPOCH_MIN = 1_000_000_000;
+
+function parseBefore(url) {
+  const raw = url.searchParams.get('before');
+  if (raw === null) return { ok: true, before: null };
+  if (!/^\d{10,12}$/.test(raw)) return { ok: false };
+  const before = Number(raw);
+  return before >= EPOCH_MIN && before <= Math.floor(Date.now() / 1000) + 86_400 ? { ok: true, before } : { ok: false };
 }
 
 export async function handleNowPlaying(request, env, ctx, { url, access }) {
@@ -15,13 +17,13 @@ export async function handleNowPlaying(request, env, ctx, { url, access }) {
   }
   if (!access) return fail(403, 'origin_not_allowed');
 
-  const page = parsePage(url);
-  if (page === null) return fail(400, 'invalid_page', access);
+  const parsed = parseBefore(url);
+  if (!parsed.ok) return fail(400, 'invalid_cursor', access);
   if (await throttled(env.LIMITER, clientIp(request))) return fail(429, 'rate_limited', { 'retry-after': '60', ...access });
 
   let result;
   try {
-    result = await snapshot(env, ctx, page);
+    result = await snapshot(env, ctx, parsed.before);
   } catch {
     return fail(502, 'upstream_unavailable', { 'retry-after': '30', ...access });
   }
