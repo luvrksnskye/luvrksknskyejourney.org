@@ -276,3 +276,43 @@ export const channels = [
   { code: 'CH-03', title: 'Soundtracks', banner: '/assets/images/banners/04.png', source: { kind: 'youtube-list', id: 'PLbpytgpi11WpZcdDUdEMHD_W7hN9lJoSw' } },
   { code: 'CH-04', title: 'Classical', banner: '/assets/images/banners/03.png', source: { kind: 'youtube-list', id: 'PLbpytgpi11WoXMLQpiFYdVN_NlQd2FXBP' } }
 ];
+
+export const ann = {
+  name: 'Ann',
+  aka: 'NAHG · HYPERALT',
+  pronouns: 'THEY/THEM',
+  avatar: 'https://yt3.googleusercontent.com/N7EnycJHIe8-qvI7PMm_px9Oo3Frdw4CKkchReox021B0ynhAijAfDuh6L3rptsURIGkJcGq9w=s400-c-k-c0x00ffffff-no-rj',
+  banner: 'https://yt3.googleusercontent.com/ngJf9VOUxajkGFfYyJjSsQWZkjSZ87E8WgUckDBIIJUEzZsbmr1T6fxDVZ48scA6dN5cpo0k=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj',
+  readings: [
+    { label: 'SUBSCRIBERS', value: '5.93K' },
+    { label: 'VIDEOS', value: '42' },
+    { label: 'CHANNEL VIEWS', value: '5.04M' }
+  ],
+  sources: {
+    best: { kind: 'youtube-list', id: 'UULPRtYMu9nFBZdVzPTgXXyErg' },
+    all: { kind: 'youtube-list', id: 'UURtYMu9nFBZdVzPTgXXyErg' },
+    spotify: { kind: 'spotify', type: 'artist', id: '3qaeGcO08EM1mSfYejouaJ' }
+  },
+  links: [
+    { label: 'YOUTUBE', url: 'https://www.youtube.com/@ann_hf' },
+    { label: 'SOUNDCLOUD', url: 'https://soundcloud.com/hyperalt' },
+    { label: 'SPOTIFY', url: 'https://open.spotify.com/artist/3qaeGcO08EM1mSfYejouaJ' },
+    { label: 'TWITTER', url: 'https://twitter.com/AnnHFresh' },
+    { label: 'KO-FI', url: 'https://ko-fi.com/nahghyperfresh' },
+    { label: 'PATREON', url: 'https://www.patreon.com/nahghyperfresh' }
+  ],
+  tracks: [
+    { title: 'Bergentrückung + ASGORE | Arrangement!', id: 'bUJSim2dbOg', views: '1.8M' },
+    { title: 'PENUMBRA PHANTASM', id: 'KBqGs9caAek', views: '1.3M' },
+    { title: 'KNIGHTMARE', id: 'DF6oUWQahNc', views: '575K' },
+    { title: 'ATYCHIMANIA - A Dream Megalovania | Cover!', id: '_8INear3I9w', views: '510K' },
+    { title: "FRIENDS 'TIL DEATH", id: 'Tu4--aOy5-w', views: '189K' },
+    { title: 'The Sunset of 7 Suns', id: 'QjPVVinun44', views: '89K' },
+    { title: 'DELTARUNE - MEGALOVANIA', id: '5AJV4tYlKJ4', views: '77K' },
+    { title: 'THE FIELD OF PINK AND GOLD', id: 'foUMOIyuSno', views: '46K' },
+    { title: 'The Second Sanctuary', id: 'eju6kegbvas', views: '43K' },
+    { title: 'Dark Sanctuary', id: 'SWmW3VYtOMo', views: '37K' },
+    { title: "IMPASTA - MARIO '85", id: 'BxgHg6koqng', views: '29K' },
+    { title: "ANGEL'S HEAVEN", id: '0gfMRrHAqOA', views: '23K' }
+  ]
+};

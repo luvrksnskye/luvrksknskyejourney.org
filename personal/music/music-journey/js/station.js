@@ -5,7 +5,7 @@ import { pageScale } from '/assets/js/page-scale.js';
 import { Deck } from './deck.js?v=1';
 import { OnAir } from './onair.js?v=1';
 import { Charts } from './charts.js?v=1';
-import { Records } from './records.js?v=1';
+import { Records } from './records.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 

@@ -1,4 +1,4 @@
-import { albums, songs, channels } from './archive.js?v=1';
+import { albums, songs, channels, ann } from './archive.js?v=2';
 import { el, cover } from './feed.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -32,6 +32,7 @@ export class Records {
     this.renderChannels();
     this.renderShelf($('records'), albums, 'RECORD', 'R');
     this.renderShelf($('songs'), songs, 'SIGNAL', 'S');
+    this.renderFriend();
   }
 
   renderChannels() {
@@ -70,6 +71,60 @@ export class Records {
       return button;
     });
     host.replaceChildren(...sleeves);
+  }
+
+  renderFriend() {
+    $('annBanner').src = ann.banner;
+    $('annAvatar').src = ann.avatar;
+    $('annName').textContent = ann.name;
+    $('annPronouns').textContent = ann.pronouns;
+    $('annAka').textContent = `AKA ${ann.aka}`;
+
+    $('annReadings').replaceChildren(...ann.readings.map(({ label, value }) => {
+      const tile = el('div', 'mj-tile');
+      tile.append(el('dt', '', label), el('dd', '', value));
+      return tile;
+    }));
+
+    for (const button of document.querySelectorAll('[data-ann]')) {
+      const source = ann.sources[button.dataset.ann];
+      const label = { best: 'Ann · popular uploads', all: 'Ann · every upload', spotify: 'Ann · Spotify' }[button.dataset.ann];
+      button.addEventListener('click', () => this.deck.load(source, label));
+    }
+
+    $('annLinks').replaceChildren(...ann.links.map(({ label, url }) => {
+      const link = el('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.append(el('span', 'ab-glitch', label));
+      return link;
+    }));
+
+    $('annTracks').replaceChildren(...ann.tracks.map((track, index) => {
+      const row = el('li');
+      const label = `${track.title} · Ann`;
+      const play = () => this.deck.load({ kind: 'youtube', id: track.id }, label);
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', `Load ${track.title} to deck`);
+      row.addEventListener('click', play);
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          play();
+        }
+      });
+      const text = el('div');
+      text.append(el('b', '', track.title), el('span', '', 'ANN'));
+      row.append(
+        el('span', 'mj-chart-rank', String(index + 1).padStart(2, '0')),
+        cover(`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`, ''),
+        text,
+        el('span', 'mj-chart-side', `${track.views} VIEWS`)
+      );
+      return row;
+    }));
   }
 
   open(entry, kind, code) {

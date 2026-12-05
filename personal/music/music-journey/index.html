@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/personal/about-me/css/scroll.css?v=6">
   <link rel="stylesheet" href="/personal/about-me/css/ui.css?v=4">
   <link rel="stylesheet" href="/personal/about-me/css/fx.css?v=9">
-  <link rel="stylesheet" href="css/station.css?v=1">
+  <link rel="stylesheet" href="css/station.css?v=2">
 </head>
 <body class="ab-root mj-root" data-phase="flow" data-temp="cool">
 
@@ -72,7 +72,8 @@
         <li data-stage="rotation"><button type="button" aria-label="Go to rotation"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>04</b><span class="ab-glitch">ROTATION</span></button></li>
         <li data-stage="shelf"><button type="button" aria-label="Go to shelf"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>05</b><span class="ab-glitch">SHELF</span></button></li>
         <li data-stage="archive"><button type="button" aria-label="Go to archive"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>06</b><span class="ab-glitch">ARCHIVE</span></button></li>
-        <li data-stage="return"><button type="button" aria-label="Go to return"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>07</b><span class="ab-glitch">RETURN</span></button></li>
+        <li data-stage="ann"><button type="button" aria-label="Go to honorable mention"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>07</b><span class="ab-glitch">ANN</span></button></li>
+        <li data-stage="return"><button type="button" aria-label="Go to return"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6" pathLength="1"/><circle class="dot" cx="7" cy="7" r="1.6"/></svg><i></i><b>08</b><span class="ab-glitch">RETURN</span></button></li>
       </ul>
     </nav>
 
@@ -260,11 +261,45 @@
       <div class="mj-records is-songs" id="songs"></div>
     </section>
 
-    <section class="ab-return ab-stage mj-return" data-stage="return">
+    <section class="ab-chapter ab-stage mj-sector mj-friend" data-stage="ann" id="ann">
       <header class="ab-chapter-head">
         <span class="ab-chapter-index"><span>07</span></span>
+        <h2 class="ab-chapter-title">honorable mention</h2>
+        <span class="ab-chapter-tag">SECTOR 07 · FRIEND FREQUENCY</span>
+        <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
+      </header>
+      <article class="ab-card ab-frame mj-card mj-friend-card">
+        <img class="mj-friend-banner" id="annBanner" alt="" aria-hidden="true">
+        <div class="mj-friend-id">
+          <img class="mj-friend-avatar" id="annAvatar" alt="Ann's avatar, a black cat with red glasses at a green laptop">
+          <div>
+            <header class="ab-card-head"><span>SIGNAL BOOST</span><em>BEST FRIEND</em></header>
+            <h3 class="mj-friend-name" id="annName"></h3>
+            <p class="mj-friend-tags"><span class="ab-cut" id="annPronouns"></span><span class="ab-cut" id="annAka"></span></p>
+          </div>
+        </div>
+        <div class="mj-friend-body">
+          <p class="mj-friend-note">Ann is one of my closest friends, honestly my best friend, and I adore their music. Every single piece they make is genuinely amazing and I love all of them. I'm working with them on their upcoming game as a concept artist and programmer, and Ann plans to produce music for my personal projects too. We have so many things in mind. I'm so lucky to have them.</p>
+          <dl class="mj-tiles mj-friend-readings" id="annReadings"></dl>
+          <div class="mj-live-actions">
+            <button type="button" class="mj-btn ab-cut" data-ann="best"><span class="ab-glitch">PLAY THEIR BEST</span></button>
+            <button type="button" class="mj-btn ab-cut" data-ann="all"><span class="ab-glitch">PLAY EVERYTHING</span></button>
+            <button type="button" class="mj-btn ab-cut is-ghost" data-ann="spotify"><span class="ab-glitch">SPOTIFY TO DECK</span></button>
+          </div>
+          <nav class="ab-exits mj-friend-links" id="annLinks" aria-label="Ann's music links"></nav>
+        </div>
+      </article>
+      <article class="ab-card ab-frame mj-card mj-friend-chart">
+        <header class="ab-card-head"><span>MOST PLAYED</span><em>BY CHANNEL VIEWS · DEC 2026</em></header>
+        <ol class="mj-chart" id="annTracks"></ol>
+      </article>
+    </section>
+
+    <section class="ab-return ab-stage mj-return" data-stage="return">
+      <header class="ab-chapter-head">
+        <span class="ab-chapter-index"><span>08</span></span>
         <h2 class="ab-chapter-title">why i love music</h2>
-        <span class="ab-chapter-tag">SECTOR 07 · RETURN</span>
+        <span class="ab-chapter-tag">SECTOR 08 · RETURN</span>
         <span class="ab-chapter-rule"><i></i><span class="ab-rule-node"></span><span class="ab-chev" aria-hidden="true"><span></span><span></span><span></span></span><b class="ab-hatch"></b></span>
       </header>
       <div class="mj-return-grid">
@@ -346,6 +381,6 @@
   </div>
 
   <script src="/assets/js/nav-bar.js" defer></script>
-  <script type="module" src="js/station.js?v=1"></script>
+  <script type="module" src="js/station.js?v=2"></script>
 </body>
 </html>
