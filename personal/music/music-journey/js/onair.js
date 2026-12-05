@@ -1,5 +1,6 @@
 import { motion, still } from '/personal/about-me/js/fx.js?v=8';
 import { endpoints, getJson, el, cover, ago, spotifySource } from './feed.js?v=1';
+import { swap, sweep, develop } from './motion.js?v=1';
 
 const REFRESH_MS = 30_000;
 const LOG_SIZE = 14;
@@ -10,8 +11,11 @@ export class OnAir {
   constructor(deck) {
     this.deck = deck;
     this.key = '';
+    this.logKey = '';
     this.track = null;
     this.ui = {
+      live: $('live'),
+      beacon: $('beacon'),
       cover: $('liveCover'),
       blank: $('liveBlank'),
       state: $('liveState'),
@@ -79,6 +83,7 @@ export class OnAir {
     const key = `${track.name}|${track.artist}`;
     this.ui.beaconTrack.textContent = `${track.name} · ${track.artist}`;
     if (key === this.key) return;
+    const changed = Boolean(this.key);
     this.key = key;
 
     const image = track.image || track.thumb;
@@ -97,6 +102,12 @@ export class OnAir {
     this.ui.deckButton.hidden = !source;
     this.ui.link.hidden = !track.url;
     if (track.url) this.ui.link.href = track.url;
+
+    if (changed) {
+      sweep(this.ui.live);
+      sweep(this.ui.beacon);
+      if (image) develop(this.ui.cover);
+    }
   }
 
   async write(node, text) {
@@ -106,7 +117,19 @@ export class OnAir {
   }
 
   renderLog(tracks, total) {
-    const items = tracks.slice(0, LOG_SIZE).map((track) => {
+    const shown = tracks.slice(0, LOG_SIZE);
+    this.ui.count.textContent = total > 0 ? `${total.toLocaleString('en-US')} LOGGED` : 'RECENT';
+
+    const key = shown.map((track) => `${track.playedAt}|${track.name}`).join('/');
+    if (key === this.logKey) {
+      this.ui.log.querySelectorAll('time').forEach((time, index) => {
+        time.textContent = ago(shown[index]?.playedAt);
+      });
+      return;
+    }
+    this.logKey = key;
+
+    const items = shown.map((track) => {
       const row = el('li');
       const text = el('div');
       text.append(el('b', '', track.name), el('span', '', track.artist));
@@ -116,7 +139,6 @@ export class OnAir {
       return row;
     });
     if (!items.length) items.push(el('li', 'mj-empty', 'NO TRANSMISSIONS YET'));
-    this.ui.log.replaceChildren(...items);
-    this.ui.count.textContent = total > 0 ? `${total.toLocaleString('en-US')} LOGGED` : 'RECENT';
+    swap(this.ui.log, items);
   }
 }

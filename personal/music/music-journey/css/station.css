@@ -158,15 +158,44 @@
   padding-bottom: calc(10 * var(--vh, 1vh));
 }
 
-.mj-sector > :not(.ab-chapter-head) {
+.mj-motion .ab-flow :is(
+  .mj-onair-grid > .ab-card,
+  .mj-signal-grid > .ab-card,
+  .mj-sector > .ab-card,
+  .mj-dossiers > .ab-card,
+  .mj-range,
+  .mj-sub,
+  .mj-tile,
+  .mj-log-list > li,
+  .mj-genre-list > li,
+  .mj-orbit > *,
+  .mj-chart > li,
+  .mj-shelf > *,
+  .mj-channels > *,
+  .mj-records > *,
+  .mj-friend-links > a,
+  .mj-recommend,
+  .mj-whale
+):not(.is-in) {
   opacity: 0;
-  translate: 0 26px;
-  transition: opacity 900ms var(--ease-decel) 250ms, translate 900ms var(--ease-decel) 250ms;
 }
 
-.mj-sector.is-visible > :not(.ab-chapter-head) {
-  opacity: 1;
-  translate: 0 0;
+.ab-root .ab-stage .ab-frame[data-sweep="a"]::after {
+  animation: mj-scan-a 1.4s var(--ease-decel) 1;
+}
+
+.ab-root .ab-stage .ab-frame[data-sweep="b"]::after {
+  animation: mj-scan-b 1.4s var(--ease-decel) 1;
+}
+
+@keyframes mj-scan-a {
+  from { background-position: 0 -80%; }
+  to   { background-position: 0 180%; }
+}
+
+@keyframes mj-scan-b {
+  from { background-position: 0 -80%; }
+  to   { background-position: 0 180%; }
 }
 
 .ab-card {
@@ -1222,7 +1251,6 @@
   background: rgba(4, 9, 19, 0.88);
   backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  animation: ab-rise 700ms var(--ease-decel);
 }
 
 .mj-deck[hidden] {
@@ -1308,8 +1336,13 @@
   backdrop-filter: blur(6px);
 }
 
-.mj-file[open] {
-  animation: ab-rise 600ms var(--ease-decel);
+.mj-file[open]::backdrop {
+  animation: ab-fade-in 400ms var(--ease-standard);
+}
+
+.mj-file.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 340ms var(--ease-standard);
 }
 
 .mj-file-body {
@@ -1433,8 +1466,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mj-beacon,
-  .mj-arrival-figure,
-  .mj-sector > :not(.ab-chapter-head) {
+  .mj-arrival-figure {
     opacity: 1;
     translate: none;
     animation: none;

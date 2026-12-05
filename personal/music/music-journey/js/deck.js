@@ -1,3 +1,5 @@
+import { rise, sink, sweep, burst } from './motion.js?v=1';
+
 const ALLOW = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
 
 function address(source) {
@@ -20,6 +22,7 @@ export class Deck {
     this.title = title;
     this.screen = screen;
     this.listeners = new Set();
+    this.closing = null;
     close.addEventListener('click', () => this.eject());
   }
 
@@ -33,18 +36,31 @@ export class Deck {
     frame.loading = 'lazy';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.title = label;
+
+    const opening = this.host.hidden || this.closing;
+    this.closing = null;
     this.screen.replaceChildren(frame);
     this.title.textContent = label;
     this.host.hidden = false;
+    if (opening) rise(this.host, [this.screen]);
+    else sweep(this.host);
+    burst(this.host);
+
     this.current = source;
     this.emit();
   }
 
-  eject() {
-    this.screen.replaceChildren();
-    this.host.hidden = true;
+  async eject() {
+    if (this.host.hidden || this.closing) return;
+    const closing = sink(this.host);
+    this.closing = closing;
     this.current = null;
     this.emit();
+    await closing;
+    if (this.closing !== closing) return;
+    this.closing = null;
+    this.screen.replaceChildren();
+    this.host.hidden = true;
   }
 
   playing(source) {

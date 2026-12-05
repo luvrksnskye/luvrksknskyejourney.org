@@ -1,5 +1,6 @@
 import { albums, songs, channels, ann } from './archive.js?v=2';
 import { el, cover } from './feed.js?v=1';
+import { openDialog, closeDialog } from './motion.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,11 +23,15 @@ export class Records {
     this.file.play.addEventListener('click', () => {
       if (!this.entry) return;
       this.deck.load(this.entry.source, `${this.entry.title} · ${this.entry.artist}`);
-      this.file.dialog.close();
+      closeDialog(this.file.dialog);
     });
-    this.file.close.addEventListener('click', () => this.file.dialog.close());
+    this.file.close.addEventListener('click', () => closeDialog(this.file.dialog));
+    this.file.dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeDialog(this.file.dialog);
+    });
     this.file.dialog.addEventListener('click', (e) => {
-      if (e.target === this.file.dialog) this.file.dialog.close();
+      if (e.target === this.file.dialog) closeDialog(this.file.dialog);
     });
 
     this.renderChannels();
@@ -136,6 +141,6 @@ export class Records {
     this.file.title.textContent = entry.title;
     this.file.artist.textContent = entry.year ? `${entry.artist} · ${entry.year}` : entry.artist;
     this.file.note.textContent = entry.note || '';
-    this.file.dialog.showModal();
+    openDialog(this.file.dialog);
   }
 }

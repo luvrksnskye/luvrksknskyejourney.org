@@ -1,5 +1,6 @@
 import { motion, still } from '/personal/about-me/js/fx.js?v=8';
 import { endpoints, getJson, el, cover, number, spotifySource } from './feed.js?v=1';
+import { swap } from './motion.js?v=1';
 
 const LABELS = { weeks: '4 WEEKS', months: '6 MONTHS', lifetime: 'ALL TIME' };
 const TRENDS = { UP: 'is-up', DOWN: 'is-down', SAME: 'is-same', NEW: 'is-new' };
@@ -127,7 +128,7 @@ export class Charts {
       return row;
     });
     if (!items.length) items.push(el('li', 'mj-empty', 'NO READINGS'));
-    this.ui.genres.replaceChildren(...items);
+    swap(this.ui.genres, items);
   }
 
   renderArtists(artists) {
@@ -151,7 +152,7 @@ export class Charts {
       return card;
     });
     if (!cards.length) cards.push(el('p', 'mj-empty', 'NO ARTISTS IN RANGE'));
-    this.ui.artists.replaceChildren(...cards);
+    swap(this.ui.artists, cards);
   }
 
   renderTracks(tracks) {
@@ -181,7 +182,7 @@ export class Charts {
       return row;
     });
     if (!rows.length) rows.push(el('li', 'mj-empty', 'NO TRACKS IN RANGE'));
-    this.ui.tracks.replaceChildren(...rows);
+    swap(this.ui.tracks, rows);
   }
 
   renderAlbums(albums) {
@@ -207,6 +208,6 @@ export class Charts {
       return button;
     });
     if (!sleeves.length) sleeves.push(el('p', 'mj-empty', 'SHELF EMPTY'));
-    this.ui.albums.replaceChildren(...sleeves);
+    swap(this.ui.albums, sleeves);
   }
 }
