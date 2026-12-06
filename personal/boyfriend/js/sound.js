@@ -1,4 +1,5 @@
 const KEY = 'bf-sound-2';
+const DLG_FILES = ['text'];
 
 function noise(ctx, seconds, brown = false) {
   const len = Math.floor(ctx.sampleRate * seconds);
@@ -224,6 +225,53 @@ export class Sound {
     a.play().catch(() => {});
   }
 
+  dlg(name) {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.dlgBufs = this.dlgBufs || {};
+    const b = this.dlgBufs[name];
+    if (b === undefined && DLG_FILES.includes(name)) {
+      this.dlgBufs[name] = null;
+      fetch(`/personal/boyfriend/assets/audio/sfx/omori/${name}.ogg`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((a) => ctx.decodeAudioData(a))
+        .then((buf) => (this.dlgBufs[name] = buf))
+        .catch(() => (this.dlgBufs[name] = false));
+    }
+    const at = ctx.currentTime;
+    const out = ctx.createGain();
+    out.connect(this.master);
+    if (b) {
+      const s = ctx.createBufferSource();
+      s.buffer = b;
+      if (name === 'text') s.playbackRate.value = 0.96 + Math.random() * 0.08;
+      out.gain.value = name === 'text' ? 0.35 : 0.5;
+      s.connect(out);
+      s.start(at);
+      return;
+    }
+    const tone = { text: [620, 0.028, 0.035], next: [880, 0.06, 0.04], open: [520, 0.12, 0.04], cursor: [760, 0.04, 0.035], select: [990, 0.09, 0.045] }[name];
+    if (!tone) return;
+    const [f, len, vol] = tone;
+    const o = ctx.createOscillator();
+    o.type = 'square';
+    o.frequency.setValueAtTime(f * (name === 'text' ? 0.97 + Math.random() * 0.06 : 1), at);
+    if (name === 'open') o.frequency.exponentialRampToValueAtTime(f * 1.6, at + len);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 2400;
+    out.gain.setValueAtTime(vol, at);
+    out.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    o.connect(lp).connect(out);
+    o.start(at);
+    o.stop(at + len + 0.02);
+  }
+
+  duck(on) {
+    this.ducked = on;
+    if (this.ctx && !this.audio.paused) this.fade(this.musicGain.gain, this.vol.music * (on ? 0.45 : 1), 0.8);
+  }
+
   level() {
     if (!this.analyser || this.audio.paused) return 0;
     this.analyser.getByteFrequencyData(this.levels);
@@ -255,7 +303,7 @@ export class Sound {
   setMusic(v) {
     this.vol.music = v;
     this.save();
-    if (this.ctx && !this.audio.paused) this.fade(this.musicGain.gain, v, 0.2);
+    if (this.ctx && !this.audio.paused) this.fade(this.musicGain.gain, v * (this.ducked ? 0.45 : 1), 0.2);
   }
 
   async play() {
@@ -264,7 +312,7 @@ export class Sound {
     try {
       await this.audio.play();
       this.describe();
-      this.fade(this.musicGain.gain, this.vol.music, 1.5);
+      this.fade(this.musicGain.gain, this.vol.music * (this.ducked ? 0.45 : 1), 1.5);
     } catch {
       this.emit();
     }

@@ -52,10 +52,14 @@ export class Room {
     this.camLook = new THREE.Vector3(...(this.still ? HOME : AWAY).look);
     this.pace = 0.0015;
     this.goalPos = this.camPos.clone();
+    this.velPos = new THREE.Vector3();
+    this.velLook = new THREE.Vector3();
+    this.drift = new THREE.Vector2(0, 0);
     this.goalLook = this.camLook.clone();
     this.pointer = new THREE.Vector2(0, 0);
     this.parallax = new THREE.Vector2(0, 0);
     this.ray = new THREE.Raycaster();
+    this.ray.params.Line.threshold = 0.004;
     this.hover = null;
     this.focused = null;
     this.timeScale = this.still ? 0 : 1;
@@ -83,6 +87,7 @@ export class Room {
     this.spotMeshes = new Map(Object.keys(SPOTS).map((k) => [k, []]));
     this.spotHover = new Map(Object.keys(SPOTS).map((k) => [k, { value: 0 }]));
     this.proxies = [];
+    this.things = [];
     this.frames = [];
     this.running = false;
     this.resize();
@@ -444,6 +449,8 @@ export class Room {
     g.add(moon);
     string(LAMP_POS.x - 0.02, LAMP_POS.z, S.h - 0.03, LAMP_POS.y + 0.13);
     this.swayers.push({ obj: moon, amp: 0.06, speed: 0.5, phase: 0 });
+    this.moon = moon;
+    this.thing(moon, 'moon');
     const starShape = new THREE.Shape();
     for (let i = 0; i <= 10; i++) {
       const a = Math.PI / 2 + (i * Math.PI) / 5;
@@ -467,6 +474,7 @@ export class Room {
       g.add(star);
       string(x, z, S.h - 0.03, y + s);
       this.swayers.push({ obj: star, amp: 0.25, speed: 0.6 + (i % 4) * 0.15, phase: i * 1.7, spin: true });
+      this.thing(star, 'star');
     });
   }
 
@@ -535,6 +543,7 @@ export class Room {
       }
     }
     this.swayers.push({ obj: p, amp: kind === 'hang' ? 0.05 : 0.02, speed: 0.7, phase: pos[0] * 3, base: p.rotation.clone() });
+    this.thing(p, { big: 'bigplant', tall: 'tallplant', bush: 'bush', small: 'smallplant', hang: 'hanging' }[kind]);
     return p;
   }
 
@@ -554,8 +563,8 @@ export class Room {
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(hp.x, S.h - 0.03, hp.z), new THREE.Vector3(hp.x, hp.y + 0.06, hp.z)]),
       this.thread
     ));
-    this.block(g, null, [0.06, 0.035, -0.36], '#b4e3df', { geo: new THREE.CylinderGeometry(0.15, 0.15, 0.06, 24) });
-    this.block(g, null, [0.38, 0.035, -0.5], '#f7d2b6', { geo: new THREE.CylinderGeometry(0.13, 0.13, 0.06, 24) });
+    this.thing(this.block(g, null, [0.06, 0.035, -0.36], '#b4e3df', { geo: new THREE.CylinderGeometry(0.15, 0.15, 0.06, 24) }), 'cushion');
+    this.thing(this.block(g, null, [0.38, 0.035, -0.5], '#f7d2b6', { geo: new THREE.CylinderGeometry(0.13, 0.13, 0.06, 24) }), 'cushion');
     this.photoWall = new THREE.Group();
     g.add(this.photoWall);
   }
@@ -569,6 +578,7 @@ export class Room {
     urls.slice(0, spots.length).forEach((url, i) => {
       const [z, y] = spots[i];
       const frame = this.block(this.photoWall, [0.02, s + 0.04, s + 0.04], [x, y, z], '#f6f0e8');
+      this.thing(frame, 'photo' + i);
       loader.load(url, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         const a = tex.image.width / tex.image.height;
@@ -816,9 +826,15 @@ export class Room {
     this.pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     this.ray.setFromCamera(this.pointer, this.camera);
     const hits = this.ray.intersectObjects(this.proxies, false);
+    const near = this.things.length ? this.ray.intersectObjects(this.things, true)[0] : null;
+    if (near && (!hits.length || near.distance < hits[0].distance)) {
+      let o = near.object;
+      while (o && !o.userData.thing) o = o.parent;
+      if (o) return { thing: o.userData.thing, obj: o };
+    }
     if (hits.length) {
-      const near = hits.filter((h) => h.distance - hits[0].distance < 0.18).map((h) => h.object.userData.spot);
-      const spot = ['cat', 'books', 'boxes', 'computer', 'plant'].find((s) => near.includes(s));
+      const close = hits.filter((h) => h.distance - hits[0].distance < 0.18).map((h) => h.object.userData.spot);
+      const spot = ['cat', 'books', 'boxes', 'computer', 'plant'].find((s) => close.includes(s));
       return { spot };
     }
     if (this.glass) {
@@ -835,21 +851,42 @@ export class Room {
     const hit = this.pick(e);
     this.parallax.copy(this.pointer);
     if (hit?.uv) this.wipe(hit.uv);
-    this.setHover(hit?.spot || null, e);
+    this.setHover(hit?.spot || null, e, hit?.thing || null);
     this.wake();
   }
 
   click(e) {
     const hit = this.pick(e);
-    if (hit?.spot) this.hooks.onPick?.(hit.spot);
+    if (hit?.thing) {
+      this.poke(hit.obj);
+      this.hooks.onThing?.(hit.thing);
+    } else if (hit?.spot) this.hooks.onPick?.(hit.spot);
   }
 
-  setHover(spot, e) {
-    if (spot !== this.hover) {
+  setHover(spot, e, thing = null) {
+    if (spot !== this.hover || thing !== this.hoverThing) {
       this.hover = spot;
-      this.canvas.style.cursor = spot ? 'pointer' : '';
+      this.hoverThing = thing;
+      this.canvas.style.cursor = spot || thing ? 'pointer' : '';
     }
-    this.hooks.onHover?.(spot, e);
+    this.hooks.onHover?.(spot, e, thing);
+  }
+
+  thing(obj, name) {
+    obj.userData.thing = name;
+    this.things.push(obj);
+  }
+
+  poke(obj) {
+    const w = this.swayers.find((s) => s.obj === obj);
+    if (w) w.kick = 1;
+    if (obj === this.moon) this.glowKick = 1;
+    this.wake();
+  }
+
+  setCalling(on) {
+    this.calling = on;
+    this.wake();
   }
 
   highlight(spot) {
@@ -919,21 +956,34 @@ export class Room {
   }
 
   settling() {
-    return this.camPos.distanceTo(this.goalPos) > 0.002 || Math.abs(this.day - this.dayGoal) > 0.002 || this.purr > 0.01 || Math.abs((this.shift || 0) - (this.shiftGoal || 0)) > 0.001 || Math.abs((this.lift || 0) - (this.liftGoal || 0)) > 0.001;
+    return this.camPos.distanceTo(this.goalPos) > 0.002 || this.velPos.lengthSq() > 1e-6 || Math.abs(this.day - this.dayGoal) > 0.002 || this.purr > 0.01 || Math.abs((this.shift || 0) - (this.shiftGoal || 0)) > 0.001 || Math.abs((this.lift || 0) - (this.liftGoal || 0)) > 0.001;
+  }
+
+  spring(pos, vel, goal, w, dt) {
+    const steps = Math.ceil(dt / 0.012);
+    const h = dt / steps;
+    for (let i = 0; i < steps; i++) {
+      vel.x += ((goal.x - pos.x) * w * w - 2 * w * vel.x) * h;
+      vel.y += ((goal.y - pos.y) * w * w - 2 * w * vel.y) * h;
+      vel.z += ((goal.z - pos.z) * w * w - 2 * w * vel.z) * h;
+      pos.addScaledVector(vel, h);
+    }
   }
 
   tick(dt, now) {
     const t = this.u.uTime.value + dt * this.timeScale;
     this.u.uTime.value = t;
-    if (this.pace > 0.0015 && this.camPos.distanceTo(this.goalPos) < 0.05) this.pace = 0.0015;
-    const k = 1 - Math.pow(this.pace, dt);
+    const w = -Math.log(this.pace) * 0.8;
     const kv = 1 - Math.pow(0.0015, dt);
-    this.camPos.lerp(this.goalPos, k);
-    this.camLook.lerp(this.goalLook, k);
+    this.spring(this.camPos, this.velPos, this.goalPos, w, dt);
+    this.spring(this.camLook, this.velLook, this.goalLook, w, dt);
     this.day = ease(this.day, this.dayGoal, 1 - Math.pow(0.02, dt));
     this.u.uDay.value = this.day;
     this.u.uFairy.value = 1 - this.day * 0.7;
-    this.u.uLamp.value = 0.55 * (1 - this.day * 0.75) + this.level * 0.15;
+    this.glowKick = Math.max(0, (this.glowKick || 0) - dt * 0.8);
+    const call = this.calling ? 0.1 + 0.08 * Math.sin(t * 2.2) : 0;
+    this.u.uLamp.value = 0.55 * (1 - this.day * 0.75) + this.level * 0.15 + this.glowKick * 0.35 + call;
+    if (this.moon) this.moon.scale.setScalar(1 + call * 0.5 + this.glowKick * 0.08);
     this.bulbU.uOn.value = 1 - this.day * 0.6;
     if (!this.still) {
       this.nextFlash -= dt;
@@ -946,8 +996,9 @@ export class Room {
     const f = this.flash;
     this.u.uFlash.value = f > 0 ? f * f * (0.6 + 0.4 * Math.sin(now * 0.05)) : 0;
     this.u.uGlow.value = 0.28 + this.level * 0.5 + 0.04 * Math.sin(t * 1.7);
-    const px = this.still ? 0 : this.parallax.x * 0.07;
-    const py = this.still ? 0 : this.parallax.y * 0.04;
+    if (!this.still) this.drift.lerp(this.parallax, 1 - Math.pow(0.04, dt));
+    const px = this.still ? 0 : this.drift.x * 0.07;
+    const py = this.still ? 0 : this.drift.y * 0.04;
     this.camera.position.set(this.camPos.x - px, this.camPos.y + py, this.camPos.z);
     this.camera.lookAt(this.camLook);
     this.shift = ease(this.shift || 0, this.shiftGoal || 0, kv);
@@ -971,16 +1022,21 @@ export class Room {
       const squish = Math.sin(this.purr * Math.PI * 6) * this.purr * 0.05;
       this.cat.position.set(b.x, b.y + bob + this.spotHover.get('cat').value * 0.01, b.z);
       this.cat.scale.set(1 + squish, 1 - squish, 1 + squish);
-      this.cat.rotation.y = this.still ? 0 : this.parallax.x * 0.25;
+      this.cat.rotation.y = this.still ? 0 : this.drift.x * 0.25;
       this.cat.rotation.z = Math.sin(t * 0.7) * 0.03;
       if (this.ghost) this.ghost.uniforms.uPurr.value = this.purr;
     }
     if (this.swayers && !this.still) {
       for (const w of this.swayers) {
-        const a = Math.sin(t * w.speed + w.phase);
-        w.obj.rotation.z = a * w.amp * 0.4;
-        w.obj.rotation.x = Math.cos(t * w.speed * 0.8 + w.phase) * w.amp * 0.3;
-        if (w.spin) w.obj.rotation.y = a * w.amp * 2.4;
+        w.kick = Math.max(0, (w.kick || 0) - dt * 0.45);
+        const amp = w.amp * (1 + w.kick * 5);
+        const a = Math.sin(t * w.speed * (1 + w.kick * 2) + w.phase);
+        w.obj.rotation.z = a * amp * 0.4;
+        w.obj.rotation.x = Math.cos(t * w.speed * 0.8 + w.phase) * amp * 0.3;
+        if (w.spin) {
+          w.turn = (w.turn || 0) + w.kick * w.kick * dt * 14;
+          w.obj.rotation.y = a * w.amp * 2.4 + w.turn;
+        }
       }
     }
     if (this.fogCtx && !this.still) this.regrowFog(dt);

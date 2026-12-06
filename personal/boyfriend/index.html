@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/diary.css?v=8">
+  <link rel="stylesheet" href="css/diary.css?v=13">
   <link rel="modulepreload" href="/assets/js/vendor/three/three.module.min.js">
   <link rel="preload" href="/personal/boyfriend/assets/models/room.glb?v=3" as="fetch" crossorigin>
   <script type="importmap">
@@ -66,7 +66,7 @@
 
   <div class="bf-sky" aria-hidden="true"></div>
   <div class="bf-rain" aria-hidden="true"></div>
-  <canvas id="room" class="bf-canvas" aria-label="A small rainy room with a desk, a computer, plants, a ghost kitty and a window"></canvas>
+  <canvas id="room" class="bf-canvas" aria-label="A small rainy room with a desk, a computer, plants, a ghost cat and a window"></canvas>
   <div class="bf-grain" aria-hidden="true"></div>
 
   <header class="bf-title">
@@ -82,6 +82,7 @@
 
   <div class="bf-deck">
     <button id="weather" class="bf-chip bf-glass" type="button" aria-pressed="false">night rain</button>
+    <span id="memories" class="bf-chip bf-glass bf-count" aria-live="polite"></span>
     <button id="creditsBtn" class="bf-chip bf-glass" type="button">credits</button>
   </div>
 
@@ -99,10 +100,13 @@
     </div>
   </section>
 
+  <div id="dialogue" class="bf-dlg" hidden></div>
+
   <div id="gate" class="bf-gate">
     <div class="bf-gate-box bf-glass">
       <p class="bf-gate-line">it's raining outside.</p>
       <p class="bf-gate-line bf-gate-big">he's here.</p>
+      <p class="bf-gate-note">this corner of my website is a gift for my partner. you're welcome to look around, gently.</p>
       <div id="gateBar" class="bf-gate-bar" aria-hidden="true"><span></span></div>
       <div class="bf-gate-actions">
         <button id="enterSound" class="bf-btn bf-btn-main" type="button">come in</button>
@@ -115,6 +119,6 @@
   <noscript><p class="bf-noscript">This little room needs JavaScript to open its door.</p></noscript>
 
   <script src="/assets/js/nav-bar.js"></script>
-  <script type="module" src="js/diary.js?v=10"></script>
+  <script type="module" src="js/diary.js?v=14"></script>
 </body>
 </html>

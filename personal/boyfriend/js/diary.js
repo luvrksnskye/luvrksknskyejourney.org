@@ -1,5 +1,7 @@
-import * as data from '../data/entries.js?v=2';
-import { Sound } from './sound.js?v=4';
+import * as data from '../data/entries.js?v=4';
+import { Sound } from './sound.js?v=6';
+import { Dialogue } from './dialogue.js?v=1';
+import * as voice from '../data/voice.js?v=2';
 
 const STICKERS = '/assets/images/boyfriend-diary/';
 const SPOTS = [
@@ -7,7 +9,7 @@ const SPOTS = [
   { id: 'boxes', tag: 'ALBUM', label: 'memory boxes' },
   { id: 'plant', tag: 'DAYS', label: 'how long' },
   { id: 'computer', tag: 'RADIO', label: 'our songs' },
-  { id: 'cat', tag: 'KITTY', label: 'the little things' },
+  { id: 'cat', tag: 'CAT', label: 'the little things' },
   { id: 'window', tag: 'SKY', label: 'the window' }
 ];
 const DAY = 86400000;
@@ -33,13 +35,87 @@ const panelTitle = $('#panelTitle');
 const panelTag = $('#panelTag');
 const tip = $('#tip');
 const menu = $('#menu');
+const VKEY = 'bf-voice';
+const memo = JSON.parse(localStorage.getItem(VKEY) || '{}');
+memo.seen = memo.seen || {};
+memo.star = memo.star || 0;
+let calling = false;
+
+const dlg = new Dialogue($('#dialogue'), {
+  sfx: (n) => sound.dlg(n),
+  picture: (i) => (data.photos[+i] ? STICKERS + data.photos[+i].src : null),
+  onStart: () => {
+    sound.duck(true);
+    tip.classList.remove('is-on');
+  },
+  onEnd: () => sound.duck(false),
+  onDo: (cmd) => {
+    if (cmd === 'lamp' && room?.moon) room.poke(room.moon);
+    if (cmd === 'purr') {
+      room?.petCat();
+      sound.purr();
+    }
+  }
+});
+
+function remember(key) {
+  memo.seen[key] = 1;
+  localStorage.setItem(VKEY, JSON.stringify(memo));
+  count();
+}
+
+function count() {
+  const n = voice.memories.filter((k) => memo.seen[k]).length;
+  $('#memories').textContent = `memories ${n} / ${voice.memories.length}`;
+}
+
+const ready = () => voice.chapters.every((k) => memo.seen[k]);
+
+async function talk(key) {
+  let src = voice.scenes[key];
+  if (!src) return null;
+  if (Array.isArray(src)) {
+    src = src[memo.star % src.length];
+    memo.star++;
+  }
+  const again = memo.seen[key] && src.includes('@again');
+  const result = await dlg.play(src, again ? { from: 'again' } : {});
+  remember(key);
+  if (!calling && ready() && !memo.seen.ending) {
+    calling = true;
+    room?.setCalling(true);
+  }
+  return result;
+}
+
+async function visit(id) {
+  if (dlg.busy) return;
+  if (voice.chapters.includes(id) && !memo.seen[id]) {
+    select(-1);
+    hide();
+    await talk(id);
+  }
+  show(id);
+}
+
+async function touch(thing) {
+  if (dlg.busy || open) return;
+  if (thing !== 'moon') return talk(thing);
+  if (memo.seen.ending) return talk('after');
+  if (ready()) {
+    await talk('ending');
+    room?.setCalling(false);
+    return;
+  }
+  return talk('moon');
+}
 
 function buildMenu() {
   SPOTS.forEach((s, i) => {
     const b = el('button', 'bf-menu-item', `<span class="bf-menu-num" aria-hidden="true">0${i + 1}</span><span>${s.label}</span><span class="bf-menu-dot" aria-hidden="true"></span>`);
     b.type = 'button';
     b.dataset.spot = s.id;
-    b.addEventListener('click', () => show(s.id));
+    b.addEventListener('click', () => visit(s.id));
     b.addEventListener('mouseenter', () => select(i));
     b.addEventListener('focus', () => select(i));
     menu.append(b);
@@ -54,12 +130,13 @@ function select(i) {
   room?.highlight(i >= 0 ? SPOTS[i].id : null);
 }
 
-function onHover(spot, e) {
+function onHover(spot, e, thing) {
   const i = SPOTS.findIndex((s) => s.id === spot);
   menu.querySelectorAll('.bf-menu-item').forEach((b, j) => b.classList.toggle('is-on', j === i));
   menu.style.setProperty('--at', i);
-  if (spot && e && !open) {
-    tip.textContent = SPOTS[i].label;
+  const label = spot ? SPOTS[i].label : thing ? voice.labels[thing] : '';
+  if (label && e && !open && !dlg.busy) {
+    tip.textContent = label;
     tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 14}px)`;
     tip.classList.add('is-on');
   } else {
@@ -78,7 +155,7 @@ function show(id) {
   panelTitle.textContent = spot ? spot.label : 'credits';
   panelBody.replaceChildren();
   panel.dataset.kind = id;
-  const render = { books: diary, boxes: album, plant: days, computer: radio, cat: kitty, window: sky, credits }[id];
+  const render = { books: diary, boxes: album, plant: days, computer: radio, cat: ghost, window: sky, credits }[id];
   render(panelBody);
   panel.hidden = false;
   requestAnimationFrame(() => panel.classList.add('is-open'));
@@ -90,6 +167,10 @@ function show(id) {
 
 function hide() {
   if (!open) return;
+  if (calling && !memo.seen.calling) {
+    memo.seen.calling = 1;
+    setTimeout(() => talk('calling'), 700);
+  }
   cleanup?.();
   cleanup = null;
   open = null;
@@ -109,7 +190,7 @@ function pageHtml(entry, n) {
   const stickers = (entry.stickers || []).map((s, i) => `<img class="bf-sticker bf-sticker-${i}" src="${STICKERS}${s}" alt="">`).join('');
   const img = entry.image ? `<img class="bf-page-img" src="${STICKERS}${entry.image}" alt="">` : '';
   const note = entry.note ? `<p class="bf-page-note">${entry.note}</p>` : '';
-  return `${stickers}<header class="bf-page-head"><span class="bf-page-num">${n}</span><span class="bf-page-title">${entry.title}</span></header><div class="bf-page-text">${paragraphs(entry.body)}${img}${note}</div>`;
+  return `${stickers}<header class="bf-page-head"><span class="bf-page-num">${n}</span><span class="bf-page-title">${entry.title}</span></header><div class="bf-page-text">${paragraphs(entry.body)}${img}${note}</div><p class="bf-page-end" aria-hidden="true">~ ${n} ~</p>`;
 }
 
 function diary(root) {
@@ -128,6 +209,7 @@ function diary(root) {
   pages.forEach((p, i) => {
     const t = el('button', 'bf-tab', p.title);
     t.type = 'button';
+    t.title = p.title;
     t.addEventListener('click', () => go(wide() ? i - (i % 2) : i));
     tabs.append(t);
   });
@@ -141,7 +223,12 @@ function diary(root) {
     prev.disabled = at === 0;
     next.disabled = at + step >= pages.length;
     count.textContent = `${at + 1}${step === 2 && pages[at + 1] ? `-${at + 2}` : ''} / ${pages.length}`;
-    tabs.querySelectorAll('.bf-tab').forEach((t, i) => t.classList.toggle('is-on', i >= at && i < at + step));
+    tabs.querySelectorAll('.bf-tab').forEach((t, i) => {
+      const on = i >= at && i < at + step;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-current', String(on));
+      if (on && i === at && !wide()) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' });
+    });
     left.scrollTop = 0;
     right.scrollTop = 0;
   };
@@ -476,11 +563,11 @@ function radio(root) {
   };
 }
 
-function kitty(root) {
+function ghost(root) {
   const pool = data.littleThings.map((_, i) => i);
   let seen = 0;
   const card = el('div', 'bf-note');
-  const text = el('p', 'bf-note-text', 'pet the kitty and he will tell you one of the little things.');
+  const text = el('p', 'bf-note-text', 'pet the cat and he will tell you one of the little things.');
   const meta = el('p', 'bf-note-meta', `0 / ${pool.length}`);
   card.append(text, meta);
   const pet = el('button', 'bf-btn bf-btn-main', 'pet him');
@@ -504,8 +591,8 @@ function kitty(root) {
   };
   pet.addEventListener('click', roll);
   root.append(el('p', 'bf-kicker', 'things I love about you'), card, pet);
-  kitty.roll = roll;
-  cleanup = () => (kitty.roll = null);
+  ghost.roll = roll;
+  cleanup = () => (ghost.roll = null);
 }
 
 function sky(root) {
@@ -523,6 +610,7 @@ function credits(root) {
 }
 
 function keys(e) {
+  if (dlg.busy) return;
   if (e.key === 'Escape') return hide();
   if (open) return;
   if (e.target.closest('input, textarea')) return;
@@ -541,13 +629,15 @@ async function boot3d() {
   const canvas = $('#room');
   const bar = $('#gateBar');
   try {
-    const { Room } = await import('./room.js?v=8');
+    const { Room } = await import('./room.js?v=10');
     room = new Room(canvas, {
       onHover,
       onPick: (spot) => {
-        if (spot === 'cat' && open === 'cat' && kitty.roll) return kitty.roll();
-        if (spot !== open) show(spot);
+        if (dlg.busy) return;
+        if (spot === 'cat' && open === 'cat' && ghost.roll) return ghost.roll();
+        if (spot !== open) visit(spot);
       },
+      onThing: touch,
       onProgress: (k) => bar.style.setProperty('--k', k),
       onThunder: () => sound.thunder()
     });
@@ -556,6 +646,10 @@ async function boot3d() {
     room.writeOnGlass(data.windowNote);
     room.addPhotos(data.photos.map((p) => STICKERS + p.src));
     room.start();
+    if (ready() && !memo.seen.ending) {
+      calling = true;
+      room.setCalling(true);
+    }
     document.body.classList.add('has-room');
     document.body.classList.toggle('has-post', !!room.composer);
   } catch (err) {
@@ -578,6 +672,7 @@ function gate() {
     document.body.classList.toggle('is-quiet', !withSound);
     setTimeout(() => g.remove(), 900);
     room?.intro();
+    if (!memo.seen.intro) setTimeout(() => !dlg.busy && !open && talk('intro'), still ? 600 : 3600);
     await sound.start(withSound);
   };
   $('#enterSound').addEventListener('click', () => enter(true));
@@ -601,6 +696,7 @@ function deck() {
 }
 
 buildMenu();
+count();
 gate();
 deck();
 addEventListener('keydown', keys);
