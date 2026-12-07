@@ -110,7 +110,10 @@ export const tracks = [
   { side: 'A', title: 'Favorite Colour', artist: 'Bee and PuppyCat', src: '/personal/boyfriend/assets/audio/music/Favorite-Colour.mp3' },
   { side: 'B', title: 'Everything', artist: 'Bee and PuppyCat', src: '/personal/boyfriend/assets/audio/music/everything.mp3' },
   { side: 'C', title: "It's Raining Somewhere Else", artist: 'Toby Fox', src: '/personal/boyfriend/assets/audio/music/raining-somewhere-else.mp3' },
-  { side: 'D', title: 'Trees..', artist: 'Omori', src: '/personal/boyfriend/assets/audio/music/Trees.mp3' }
+  { side: 'D', title: 'Trees..', artist: 'Omori', src: '/personal/boyfriend/assets/audio/music/Trees.mp3' },
+  { side: 'E', title: 'A Perfect Sky', artist: 'Nazoket', src: '/personal/boyfriend/assets/audio/music/A-Perfect-Sky.mp3' },
+  { side: 'F', title: 'Following', artist: 'Otomerson', src: '/personal/boyfriend/assets/audio/music/Following.mp3' },
+  { side: 'G', title: 'Sugar Star Planetarium', artist: 'Omori', src: '/personal/boyfriend/assets/audio/music/SugarStarPlanetarium.mp3' }
 ];
 
 export const windowNote = 'I love you';
